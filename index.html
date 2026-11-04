@@ -28,17 +28,138 @@
         /* --- Company Header --- */
         .company-header {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             border-bottom: 1px solid #eee;
-            padding-bottom: 20px;
+            padding-bottom: 14px;
         }
 
-        .company-header .logo img {
-            max-width: 250px; /* Size for screen view */
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
+        .company-name {
+            margin: 0;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #c62828;
+            color: #c62828;
+            font-size: 1.65rem;
+            font-weight: 500;
+            line-height: 1.2;
         }
+
+        .company-address,
+        .company-contact {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: #333;
+        }
+
+        .company-contact {
+            margin-top: 2px;
+            overflow-wrap: anywhere;
+        }
+
+        .toggle-group {
+            justify-content: space-between;
+        }
+
+        .toggle-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 42px;
+            height: 24px;
+            flex: 0 0 auto;
+        }
+
+        .switch input {
+            width: 0;
+            height: 0;
+            opacity: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            border-radius: 24px;
+            background: #adb5bd;
+            transition: background-color 0.2s ease;
+        }
+
+        .switch-slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            top: 3px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease;
+        }
+
+        .switch input:checked + .switch-slider {
+            background: #c62828;
+        }
+
+        .switch input:checked + .switch-slider::before {
+            transform: translateX(18px);
+        }
+
+        .toggle-status {
+            min-width: 46px;
+            color: #555;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .bank-details {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-left: 3px solid #c62828;
+            background: #fff;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .bank-details h3 {
+            margin: 0 0 6px;
+            text-align: left;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .bank-details-hidden { display: none; }
+
+        .bank-edit-form { display: none; }
+        .bank-edit-form-visible { display: block; }
+
+        .bank-edit-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bank-edit-actions button {
+            margin-top: 0;
+        }
+
+        .bank-details strong {
+            display: inline-block;
+            min-width: 105px;
+            color: #555;
+        }
+
+        .gst-row-hidden { display: none; }
+        .gst-fields-hidden { display: none; }
 
 
         /* --- Headings --- */
@@ -117,7 +238,8 @@
         th {
             background-color: #e9ecef;
             font-weight: 600;
-            white-space: nowrap;
+            white-space: normal;
+            line-height: 1.2;
         }
 
         .custom-text-row td {
@@ -173,6 +295,15 @@
          }
          .totals-section h3:last-child span {
               color: #dc3545;
+         }
+         .totals-section h3:nth-child(4) {
+             border-top: 1px solid #ccc;
+             padding-top: 8px;
+             font-weight: bold;
+             color: #222;
+         }
+         .totals-section h3:nth-child(4) span {
+             color: #c62828;
          }
 
 
@@ -234,9 +365,9 @@
             flex-wrap: wrap;
             font-size: 0.95rem;
             line-height: 1.6;
-            border-top: 2px solid #0056b3;
-            padding-top: 20px;
-            margin-top: 20px;
+            border-top: 2px solid #c62828;
+            padding-top: 14px;
+            margin-top: 16px;
         }
         .bill-info div {
             width: 48%;
@@ -264,7 +395,15 @@
             .no-print { display: none !important; }
             .action-column { display: none; }
             table { font-size: 9pt; width: 100%; margin-bottom: 10px; }
-            th, td { padding: 5px; border-bottom: 1px solid #ccc; font-size: 9pt; }
+            table { table-layout: fixed; }
+            th, td { padding: 5px; border-bottom: 1px solid #ccc; font-size: 9pt; overflow-wrap: anywhere; }
+            #bill-table th:nth-child(1), #bill-table td:nth-child(1) { width: 7%; }
+            #bill-table th:nth-child(2), #bill-table td:nth-child(2) { width: 28%; }
+            #bill-table th:nth-child(3), #bill-table td:nth-child(3),
+            #bill-table th:nth-child(4), #bill-table td:nth-child(4) { width: 10%; }
+            #bill-table th:nth-child(5), #bill-table td:nth-child(5) { width: 15%; }
+            #bill-table th:nth-child(6), #bill-table td:nth-child(6),
+            #bill-table th:nth-child(7), #bill-table td:nth-child(7) { width: 15%; }
             th { background-color: #f2f2f2; }
             td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
             .totals-section { margin-top: 15px; padding-top: 10px; border-top: 1px solid #ccc; }
@@ -273,29 +412,22 @@
 
             .company-header {
                 border-bottom: 1px solid #ccc;
-                padding-bottom: 10px;
-                margin-bottom: 15px;
+                padding-bottom: 8px;
+                margin-bottom: 12px;
                 text-align: center;
              }
-             .company-header .logo img {
-                 /* UPDATED: Make the logo much wider on print */
-                 width: 90%;      /* Adjust percentage 70% - 100% as needed */
-                 max-width: none; /* Remove any previous pixel limit */
-                 height: auto;    /* Maintain aspect ratio */
-                 margin-bottom: 0;
-                 display: block;
-                 margin-left: auto;
-                 margin-right: auto;
-            }
+             .company-name { font-size: 19pt; }
+             .company-address,
+             .company-contact { font-size: 8.5pt; }
 
              .bill-details { border-top: none; padding-top: 0; margin-top: 0; }
              .bill-info {
                 font-size: 9pt;
                 margin-bottom: 15px;
                 line-height: 1.4;
-                border-top: 2px solid #333;
-                padding-top: 15px;
-                margin-top: 15px;
+                border-top: 1px solid #333;
+                padding-top: 10px;
+                margin-top: 12px;
              }
              .bill-info div { width: 49%; }
              #customer-info-display { border-right: none; padding-right: 0; }
@@ -307,36 +439,43 @@
                 margin: 1.5cm;
             }
 
-            /* --- START: PRINT WATERMARK --- */
-            body::after {
-                content: "";
-                background-image: url('small_logo.png'); /* Watermark image */
-                background-repeat: no-repeat;
-                background-position: center center;
-                background-size: contain;
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                z-index: -1;
-                opacity: 0.1;
-            }
-            /* --- END: PRINT WATERMARK --- */
         }
 
         /* --- Mobile Styles --- */
         @media (max-width: 600px) {
-            .container { margin: 10px; padding: 15px; }
+            body { overflow-x: hidden; }
+            .container { width: auto; margin: 8px; padding: 12px; }
             .form-group { flex-direction: column; align-items: stretch; }
             .form-group label { flex: 0 0 auto; margin-bottom: 3px; font-size: 0.9rem; padding-right: 0; }
             .form-group input, .form-group textarea { width: 100%; }
-            .company-header .logo img { max-width: 180px; }
+            .company-name { font-size: 1.25rem; }
+            .company-address,
+            .company-contact { font-size: 0.72rem; }
+            .company-header { margin-bottom: 18px; padding-bottom: 10px; }
+            .toggle-group { flex-direction: row; align-items: center; }
+            .toggle-control { justify-content: flex-start; }
+            .bank-details { font-size: 0.8rem; }
             h2 { font-size: 1.2rem; }
             h3 { font-size: 1rem; }
-            table, th, td { font-size: 0.8rem; }
-            th, td { padding: 6px; }
-            .action-column { width: 90px; }
+            table, th, td { font-size: 0.76rem; }
+            #bill-table { table-layout: fixed; }
+            #bill-table th,
+            #bill-table td { padding: 6px 4px; overflow-wrap: anywhere; vertical-align: middle; }
+            #bill-table th:nth-child(3),
+            #bill-table td:nth-child(3),
+            #bill-table th:nth-child(4),
+            #bill-table td:nth-child(4),
+            #bill-table th:nth-child(5),
+            #bill-table td:nth-child(5) { display: none; }
+            #bill-table th:nth-child(1),
+            #bill-table td:nth-child(1) { width: 9%; }
+            #bill-table th:nth-child(2),
+            #bill-table td:nth-child(2) { width: 35%; }
+            #bill-table th:nth-child(6),
+            #bill-table td:nth-child(6),
+            #bill-table th:nth-child(7),
+            #bill-table td:nth-child(7) { width: 17%; }
+            .action-column { width: 22%; }
             .action-column button { padding: 4px 6px; font-size: 0.75rem; }
             button { font-size: 0.9rem; padding: 9px 15px; }
             .bill-info { flex-direction: column; border-top: 1px solid #ccc; padding-top: 15px; margin-top: 15px; }
@@ -348,6 +487,29 @@
             .totals-section h3 { text-align: left; }
             .totals-section span { float: right; }
         }
+
+        @media (max-width: 420px) {
+            #bill-table th,
+            #bill-table td { font-size: 0.68rem; padding: 5px 3px; line-height: 1.2; }
+            #bill-table th:nth-child(1),
+            #bill-table td:nth-child(1) { display: none; }
+            #bill-table th:nth-child(2),
+            #bill-table td:nth-child(2) { width: 44%; }
+            #bill-table th:nth-child(6),
+            #bill-table td:nth-child(6) { width: 18%; }
+            #bill-table th:nth-child(7),
+            #bill-table td:nth-child(7) { width: 20%; }
+            #bill-table th:nth-child(8),
+            #bill-table td:nth-child(8) { width: 18%; }
+            #bill-table .action-column button {
+                display: block;
+                width: 100%;
+                margin: 2px 0;
+                padding: 3px 1px;
+                font-size: 0.62rem;
+                line-height: 1.1;
+            }
+        }
     </style>
 </head>
 <body>
@@ -357,9 +519,14 @@
         <!-- ======================== -->
         <div class="no-print">
             <div class="company-header">
-                 <div class="logo">
-                    <img src="logo.jpg" alt="MUMBAI FANCY FURNITURE Logo">
-                 </div>
+                      <h1 class="company-name">MUMBAI FANCY FURNITURE</h1>
+                      <div class="company-address">
+                          Room no 10, Sitaram Kunj Chawl No 2, Laxminarayan Temple Road,<br>
+                          Near Sagar Society, Sakinaka Kurla (W), Mumbai - 400 072
+                      </div>
+                      <div class="company-contact">
+                          Contact: +91 99567 67572 | +91 99671 67656 | Irshadanshari6301@gmail.com
+                      </div>
             </div>
             <h2>Generate New Bill</h2>
             <form id="bill-form" onsubmit="return false;">
@@ -424,6 +591,72 @@
                         <input type="number" step="0.01" min="0" id="paid-amount" value="0" oninput="updateBalance()">
                     </div>
                  </div>
+                 <div class="form-section">
+                     <h3>GST</h3>
+                    <div class="form-group toggle-group">
+                        <label for="gst-enabled">Show GST on bill:</label>
+                        <div class="toggle-control">
+                            <label class="switch" aria-label="Toggle GST">
+                                <input type="checkbox" id="gst-enabled" checked onchange="updateTotals()">
+                                <span class="switch-slider"></span>
+                            </label>
+                            <span id="gst-status" class="toggle-status">GST On</span>
+                        </div>
+                    </div>
+                     <div id="gst-rate-fields">
+                       <div class="form-group">
+                         <label for="sgst-rate">SGST Rate (%):</label>
+                         <input type="number" step="0.01" min="0" id="sgst-rate" value="9" oninput="updateTotals()">
+                       </div>
+                       <div class="form-group">
+                         <label for="cgst-rate">CGST Rate (%):</label>
+                         <input type="number" step="0.01" min="0" id="cgst-rate" value="9" oninput="updateTotals()">
+                       </div>
+                     </div>
+                 </div>
+                 <div class="form-section">
+                     <h3>Bill Options</h3>
+                     <div class="form-group toggle-group">
+                         <label for="bank-details-enabled">Show bank details:</label>
+                         <div class="toggle-control">
+                             <label class="switch" aria-label="Toggle bank details">
+                                 <input type="checkbox" id="bank-details-enabled" checked onchange="updateBankDetailsVisibility()">
+                                 <span class="switch-slider"></span>
+                             </label>
+                             <span id="bank-details-status" class="toggle-status">Shown</span>
+                         </div>
+                     </div>
+                     <div class="form-group">
+                         <label>Account details:</label>
+                         <button type="button" class="edit-btn" onclick="showBankDetailsEditor()">Edit Bank Details</button>
+                     </div>
+                     <div id="bank-edit-form" class="bank-edit-form">
+                         <div class="form-group">
+                             <label for="bank-name-input">Bank Name:</label>
+                             <input type="text" id="bank-name-input">
+                         </div>
+                         <div class="form-group">
+                             <label for="account-name-input">A/c Name:</label>
+                             <input type="text" id="account-name-input">
+                         </div>
+                         <div class="form-group">
+                             <label for="account-number-input">A/c No:</label>
+                             <input type="text" id="account-number-input">
+                         </div>
+                         <div class="form-group">
+                             <label for="ifsc-input">IFSC Code:</label>
+                             <input type="text" id="ifsc-input">
+                         </div>
+                         <div class="form-group">
+                             <label for="branch-input">Branch:</label>
+                             <input type="text" id="branch-input">
+                         </div>
+                         <div class="bank-edit-actions">
+                             <button type="button" id="save-bank-details" onclick="saveBankDetails()">Save Details</button>
+                             <button type="button" class="clear-btn" onclick="hideBankDetailsEditor()">Cancel</button>
+                         </div>
+                     </div>
+                 </div>
             </form>
         </div>
 
@@ -432,9 +665,14 @@
         <!-- ======================== -->
         <div id="bill-details">
              <div class="company-header">
-                 <div class="logo">
-                    <img src="logo.jpg" alt="MUMBAI FANCY FURNITURE Logo">
-                 </div>
+                      <h1 class="company-name">MUMBAI FANCY FURNITURE</h1>
+                      <div class="company-address">
+                          Room no 10, Sitaram Kunj Chawl No 2, Laxminarayan Temple Road,<br>
+                          Near Sagar Society, Sakinaka Kurla (W), Mumbai - 400 072
+                      </div>
+                      <div class="company-contact">
+                          Contact: +91 99567 67572 | +91 99671 67656 | Irshadanshari6301@gmail.com
+                      </div>
             </div>
             
             <!-- Bill Info (Customer & Meta) -->
@@ -462,9 +700,20 @@
             </table>
             <!-- Totals Section -->
             <div class="totals-section">
-                <h3>Total Amount: <span id="total-amount">₹ 0.00</span></h3>
+                <h3>Subtotal: <span id="total-amount">₹ 0.00</span></h3>
+                <h3 id="sgst-row">SGST (9%): <span id="sgst-amount">₹ 0.00</span></h3>
+                <h3 id="cgst-row">CGST (9%): <span id="cgst-amount">₹ 0.00</span></h3>
+                <h3>Grand Total: <span id="grand-total">₹ 0.00</span></h3>
                 <h3>Paid Amount: <span id="display-paid-amount">₹ 0.00</span></h3>
                 <h3>Remaining Balance: <span id="remaining-amount">₹ 0.00</span></h3>
+            </div>
+            <div id="bank-details" class="bank-details">
+                <h3>Bank Details</h3>
+                <div><strong>Bank Name:</strong> <span id="display-bank-name">State Bank of India (SBI)</span></div>
+                <div><strong>A/c Name:</strong> <span id="display-account-name">Mr. Irshad</span></div>
+                <div><strong>A/c No:</strong> <span id="display-account-number">39794512063</span></div>
+                <div><strong>IFSC Code:</strong> <span id="display-ifsc">SBIN0017336</span></div>
+                <div><strong>Branch:</strong> <span id="display-branch">Pathra Bazar (MICR: 272002388)</span></div>
             </div>
         </div>
 
@@ -479,11 +728,31 @@
         let billItems = [];
         let editIndex = -1;
         let totalAmount = 0;
+        let grandTotal = 0;
+        const billStorageKey = 'mff-bill-draft';
+        let bankDetails = {
+            bankName: 'State Bank of India (SBI)',
+            accountName: 'Mr. Irshad',
+            accountNumber: '39794512063',
+            ifsc: 'SBIN0017336',
+            branch: 'Pathra Bazar (MICR: 272002388)'
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('bill-date').valueAsDate = new Date();
+            loadBillState();
+            if (!document.getElementById('bill-date').value) {
+                document.getElementById('bill-date').valueAsDate = new Date();
+            }
             updateBillDisplayInfo();
-             renderTable();
+            renderTable();
+            updateTotals();
+            updateBankDetailsVisibility();
+            renderBankDetails();
+
+            document.querySelectorAll('#bill-form input, #bill-form textarea').forEach((field) => {
+                field.addEventListener('input', saveBillState);
+                field.addEventListener('change', saveBillState);
+            });
         });
 
         function addOrUpdateItem() {
@@ -541,6 +810,7 @@
             renderTable();
             updateTotals();
             resetItemFormFields();
+            saveBillState();
         }
 
         function editItem(index) {
@@ -575,6 +845,7 @@
                  }
                 renderTable();
                 updateTotals();
+                saveBillState();
             }
         }
 
@@ -589,6 +860,7 @@
                 renderTable();
                 updateTotals();
                 resetItemFormFields();
+                saveBillState();
                 alert("All items have been removed.");
             }
         }
@@ -633,15 +905,118 @@
 
          function updateTotals() {
             totalAmount = billItems.reduce((sum, item) => sum + item.totalAmount, 0);
+            const gstEnabled = document.getElementById('gst-enabled').checked;
+            const sgstRate = parseFloat(document.getElementById('sgst-rate').value) || 0;
+            const cgstRate = parseFloat(document.getElementById('cgst-rate').value) || 0;
+            const sgstAmount = gstEnabled ? totalAmount * sgstRate / 100 : 0;
+            const cgstAmount = gstEnabled ? totalAmount * cgstRate / 100 : 0;
+            grandTotal = totalAmount + sgstAmount + cgstAmount;
             document.getElementById('total-amount').textContent = `₹ ${totalAmount.toFixed(2)}`;
+            document.getElementById('sgst-amount').textContent = `₹ ${sgstAmount.toFixed(2)}`;
+            document.getElementById('cgst-amount').textContent = `₹ ${cgstAmount.toFixed(2)}`;
+            document.getElementById('grand-total').textContent = `₹ ${grandTotal.toFixed(2)}`;
+            document.getElementById('sgst-row').classList.toggle('gst-row-hidden', !gstEnabled);
+            document.getElementById('cgst-row').classList.toggle('gst-row-hidden', !gstEnabled);
+            document.querySelector('#bill-details .totals-section h3:nth-child(2)').firstChild.textContent = `SGST (${sgstRate}%): `;
+            document.querySelector('#bill-details .totals-section h3:nth-child(3)').firstChild.textContent = `CGST (${cgstRate}%): `;
+            document.getElementById('gst-rate-fields').classList.toggle('gst-fields-hidden', !gstEnabled);
+            document.getElementById('gst-status').textContent = gstEnabled ? 'GST On' : 'GST Off';
             updateBalance();
          }
 
         function updateBalance() {
             const paidAmount = parseFloat(document.getElementById('paid-amount').value) || 0;
-            const remainingAmount = totalAmount - paidAmount;
+            const remainingAmount = grandTotal - paidAmount;
             document.getElementById('display-paid-amount').textContent = `₹ ${paidAmount.toFixed(2)}`;
             document.getElementById('remaining-amount').textContent = `₹ ${remainingAmount.toFixed(2)}`;
+        }
+
+        function updateBankDetailsVisibility() {
+            const bankDetailsEnabled = document.getElementById('bank-details-enabled').checked;
+            document.getElementById('bank-details').classList.toggle('bank-details-hidden', !bankDetailsEnabled);
+            document.getElementById('bank-details-status').textContent = bankDetailsEnabled ? 'Shown' : 'Hidden';
+            saveBillState();
+        }
+
+        function saveBillState() {
+            const state = {
+                billItems,
+                fields: {
+                    billNo: document.getElementById('bill-no').value,
+                    billDate: document.getElementById('bill-date').value,
+                    customerName: document.getElementById('customer-name').value,
+                    customerAddress: document.getElementById('customer-address').value,
+                    customerPhone: document.getElementById('customer-phone').value,
+                    paidAmount: document.getElementById('paid-amount').value,
+                    sgstRate: document.getElementById('sgst-rate').value,
+                    cgstRate: document.getElementById('cgst-rate').value,
+                    gstEnabled: document.getElementById('gst-enabled').checked,
+                    bankDetailsEnabled: document.getElementById('bank-details-enabled').checked,
+                    bankDetails
+                }
+            };
+
+            localStorage.setItem(billStorageKey, JSON.stringify(state));
+        }
+
+        function loadBillState() {
+            const savedState = localStorage.getItem(billStorageKey);
+            if (!savedState) return;
+
+            try {
+                const state = JSON.parse(savedState);
+                const fields = state.fields || {};
+                billItems = Array.isArray(state.billItems) ? state.billItems : [];
+
+                document.getElementById('bill-no').value = fields.billNo || 'MFF-INV-001';
+                document.getElementById('bill-date').value = fields.billDate || '';
+                document.getElementById('customer-name').value = fields.customerName || '';
+                document.getElementById('customer-address').value = fields.customerAddress || '';
+                document.getElementById('customer-phone').value = fields.customerPhone || '';
+                document.getElementById('paid-amount').value = fields.paidAmount || '0';
+                document.getElementById('sgst-rate').value = fields.sgstRate || '9';
+                document.getElementById('cgst-rate').value = fields.cgstRate || '9';
+                document.getElementById('gst-enabled').checked = fields.gstEnabled !== false;
+                document.getElementById('bank-details-enabled').checked = fields.bankDetailsEnabled !== false;
+                bankDetails = { ...bankDetails, ...(fields.bankDetails || {}) };
+            } catch (error) {
+                console.error('Unable to restore saved bill:', error);
+                localStorage.removeItem(billStorageKey);
+            }
+        }
+
+        function renderBankDetails() {
+            document.getElementById('display-bank-name').textContent = bankDetails.bankName;
+            document.getElementById('display-account-name').textContent = bankDetails.accountName;
+            document.getElementById('display-account-number').textContent = bankDetails.accountNumber;
+            document.getElementById('display-ifsc').textContent = bankDetails.ifsc;
+            document.getElementById('display-branch').textContent = bankDetails.branch;
+        }
+
+        function showBankDetailsEditor() {
+            document.getElementById('bank-name-input').value = bankDetails.bankName;
+            document.getElementById('account-name-input').value = bankDetails.accountName;
+            document.getElementById('account-number-input').value = bankDetails.accountNumber;
+            document.getElementById('ifsc-input').value = bankDetails.ifsc;
+            document.getElementById('branch-input').value = bankDetails.branch;
+            document.getElementById('bank-edit-form').classList.add('bank-edit-form-visible');
+        }
+
+        function hideBankDetailsEditor() {
+            document.getElementById('bank-edit-form').classList.remove('bank-edit-form-visible');
+        }
+
+        function saveBankDetails() {
+            bankDetails = {
+                bankName: document.getElementById('bank-name-input').value.trim() || bankDetails.bankName,
+                accountName: document.getElementById('account-name-input').value.trim() || bankDetails.accountName,
+                accountNumber: document.getElementById('account-number-input').value.trim() || bankDetails.accountNumber,
+                ifsc: document.getElementById('ifsc-input').value.trim() || bankDetails.ifsc,
+                branch: document.getElementById('branch-input').value.trim() || bankDetails.branch
+            };
+            renderBankDetails();
+            saveBillState();
+            hideBankDetailsEditor();
         }
 
          function resetItemFormFields() {
