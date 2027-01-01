@@ -442,7 +442,7 @@
         }
 
         /* --- Mobile Styles --- */
-        @media (max-width: 600px) {
+        @media screen and (max-width: 600px) {
             body { overflow-x: hidden; }
             .container { width: auto; margin: 8px; padding: 12px; }
             .form-group { flex-direction: column; align-items: stretch; }
@@ -488,7 +488,7 @@
             .totals-section span { float: right; }
         }
 
-        @media (max-width: 420px) {
+        @media screen and (max-width: 420px) {
             #bill-table th,
             #bill-table td { font-size: 0.68rem; padding: 5px 3px; line-height: 1.2; }
             #bill-table th:nth-child(1),
@@ -603,7 +603,7 @@ body .container{margin:0;padding:18px 14px 100px}
 #bill-table thead{display:none}
 #bill-table tbody{display:block}
 #bill-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid var(--line);margin:8px 0;padding:8px;border-radius:10px}
-#bill-table tbody td{border:0;text-align:left!important;min-width:0;overflow-wrap:anywhere}
+#bill-table tbody tr td:nth-child(n){display:block;width:auto;max-width:none}#bill-table tbody tr[data-index] td:first-child{display:none}#bill-table tbody tr .action-column button{display:inline-block;width:auto;margin:3px}#bill-table tbody td{border:0;text-align:left!important;min-width:0;overflow-wrap:anywhere}
 #bill-table tbody tr[data-index] td:nth-child(1){display:none}
 #bill-table tbody td:nth-child(2),#bill-table .action-column,#bill-table td[colspan]{grid-column:1/-1;font-weight:bold}
 #bill-table tbody td:nth-child(3):before{content:"Length: "}
