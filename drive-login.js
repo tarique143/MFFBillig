@@ -1,4 +1,4 @@
-const googleConfig = {clientId:'918990731533-koilt2arngcevamq8dkdj5t12van7eo9.apps.googleusercontent.com', appId:'918990731533', pickerKey:''};
+const googleConfig = {clientId:'918990731533-koilt2arngcevamq8dkdj5t12van7eo9.apps.googleusercontent.com'};
 const fileKey='mff-drive-ledger-v1';
 const libs=new Map();
 function loadLibrary(src) {
@@ -20,25 +20,28 @@ async function selectLedger(token) {
     const lookup=await fetch('https://www.googleapis.com/drive/v3/files?'+params,{
         headers:{Authorization:'Bearer '+token},cache:'no-store',redirect:'error'
     });
-    if(lookup.ok){
-        const found=await lookup.json();
-        if(found.files?.length===1 && !found.nextPageToken)return found.files[0].id;
-    }
-    const key=googleConfig.pickerKey||prompt('First connection only: enter the MFF Google Picker browser key. This key is not stored.');
-    if(!key)throw Error('Select the MFF billing file to connect.');
-
+    if (!lookup.ok) throw Error('Drive lookup failed ('+lookup.status+'). Check your connection and reconnect.');
+    const found=await lookup.json();
+    if (!found.files?.length) return chooseBillingFile(token);
+    if (found.nextPageToken || found.files.length!==1)
+        throw Error('Multiple billing sheets found. Check the original MFF Bill History file in Drive.');
+    return found.files[0].id;
+}
+async function chooseBillingFile(token) {
     await loadLibrary('https://apis.google.com/js/api.js');
-    await new Promise((resolve,reject)=>gapi.load('picker',{callback:resolve,onerror:()=>reject(Error('Picker failed to load.'))}));
+    await new Promise((resolve,reject)=>gapi.load('picker',{
+        callback:resolve,onerror:()=>reject(Error('Could not load Google file selection.'))
+    }));
     return new Promise((resolve,reject)=>{
         const view=new google.picker.DocsView(google.picker.ViewId.SPREADSHEETS)
             .setQuery('MFF Bill History').setSelectFolderEnabled(false);
         const picker=new google.picker.PickerBuilder()
-            .setTitle('Select your original MFF Bill History spreadsheet')
-            .setAppId(googleConfig.appId).setDeveloperKey(key.trim())
+            .setTitle('Choose the original MFF Bill History spreadsheet')
+            .setAppId(googleConfig.clientId.split('-')[0])
             .setOAuthToken(token).addView(view).setOrigin(location.origin)
             .setCallback(data=>{
-                if(data.action===google.picker.Action.CANCEL) reject(Error('No file selected.'));
-                if(data.action===google.picker.Action.PICKED) resolve(data.docs[0].id);
+                if(data.action===google.picker.Action.CANCEL)reject(Error('No file selected.'));
+                if(data.action===google.picker.Action.PICKED)resolve(data.docs[0].id);
             }).build();
         picker.setVisible(true);
     });
@@ -59,7 +62,7 @@ function configureGoogle() {
             try{await loadLibrary('https://accounts.google.com/gsi/client');}
             catch(e){statusMessage(e.message);return;}
         }
-        connect.disabled=true;
+        connect.disabled=true;statusMessage('Connecting to Google…');
         const fail=err=>{connect.disabled=false;statusMessage(err.message||'Google sign-in cancelled.');};
         try{
             google.accounts.oauth2.initTokenClient({
@@ -71,8 +74,9 @@ function configureGoogle() {
                     try{
                         if(response.error||!response.access_token)throw Error('Google access was not granted.');
                         const expires=Date.now()+Number(response.expires_in)*1000-30000;
-                        let id=localStorage.getItem(fileKey);
+                        let id=driveLedger ? localStorage.getItem(fileKey) : null;
                         if(!id)id=await selectLedger(response.access_token);
+                        if(driveLedger && billStorageKey!=='mff-drive-draft-'+id)throw Error('Please reload before changing accounts.');
                         const ledger=createDriveLedger(response.access_token,id,expires);
                         let list;
                         try {list=await ledger('list');}
