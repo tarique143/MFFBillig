@@ -625,7 +625,8 @@ body .container{margin:0;padding:18px 14px 100px}
 <nav id="rail" class="no-print">
 <div id="brand"><svg width="52" height="44" viewBox="0 0 32 28"><path d="M5 12V7Q5 2 10 2H22Q27 2 27 7V12M7 16H25V13a3 3 0 0 1 6 0v7q0 3-3 3H4q-3 0-3-3v-7a3 3 0 0 1 6 0ZM5 23v4m22-4v4"/></svg>MFF Billing</div>
 </nav>
-<header class="no-print" id="top"><h1 id="pageTitle">Dashboard</h1><output id="sync" role="status"></output><a id="driveAccess" hidden target="_blank" rel="noopener" style="color:#6a1834;font-weight:600;text-decoration:underline">Open Google Drive billing ↗</a></header>
+<header class="no-print" id="top"><h1 id="pageTitle">Dashboard</h1><output id="sync" role="status"></output><button id="connectGoogle" hidden>Sign in with Google</button><a id="driveAccess" hidden target="_blank" rel="noopener" style="color:#6a1834;font-weight:600;text-decoration:underline">Open Google Drive billing ↗</a></header>
+<p class="no-print" id="driveNotice" hidden style="padding:12px;background:#fff0cc;margin-bottom:15px">Reconnect Google for cloud bills. Until then, changes stay in this browser only.</p>
 <div class="tools no-print" id="filters">
 <input id="searchBills" type="search" placeholder="Search name, phone or bill no." oninput="showRecords()" aria-label="Search bills">
 <input type="month" id="period" aria-label="Month" onchange="showRecords()">
@@ -646,7 +647,7 @@ body .container{margin:0;padding:18px 14px 100px}
 </section>
 <section id="settings" class="card no-print" hidden><h3>Billing & storage</h3><p id="storageInfo"></p><br>
 <button onclick="navigateTo('Invoice');showBankDetailsEditor();byId('bank-edit-form').scrollIntoView()">Edit bank details</button>
-<button id="exportLocal" hidden onclick="exportLocalBills()">Export Local Bills</button>
+<button id="disconnectGoogle" hidden>Disconnect Google</button><button id="exportLocal" hidden onclick="exportLocalBills()">Export Local Bills</button>
 <a href="https://script.google.com/macros/s/AKfycby_c26AA23nxznKDNKmoFbSwnfqsEMMnp2FrYrfElUgCPLPgv0k8yTt3FSQrDJDYMMi/exec" target="_blank" rel="noopener" id="cloudLink">Open private Drive app ↗</a></section>
 <div id="work" hidden><div id="editor" class="no-print">
 <h2 id="invoiceTitle">Generate New Bill</h2>
@@ -852,7 +853,7 @@ body .container{margin:0;padding:18px 14px 100px}
         let editIndex = -1;
         let totalAmount = 0;
         let grandTotal = 0;
-        const billStorageKey = 'mff-bill-draft';
+        let billStorageKey = 'mff-bill-draft';
         let bankDetails = {
             bankName: 'State Bank of India (SBI)',
             accountName: 'Mr. Irshad',
@@ -1236,7 +1237,7 @@ body .container{margin:0;padding:18px 14px 100px}
                 alert('Could not export bills: ' + error.message);
             }
         }
-        const mode = cloud ? 'Google Drive' : 'This browser only';
+        let mode = cloud ? 'Google Drive' : 'This browser only';
         let records = [], active = {id:crypto.randomUUID(),version:0}, busy=false;
         function statusMessage(message) {
             byId('sync').textContent = mode + ' • ' + message;
@@ -1244,6 +1245,7 @@ body .container{margin:0;padding:18px 14px 100px}
             byId('invoiceTitle').textContent = active.version ? 'Edit Bill' : 'Generate New Bill';
         }
         function requestRecords(action, record) {
+            if (window.mffDrive) return window.mffDrive(action,record);
             if (cloud) return new Promise((resolve,reject)=>google.script.run
                 .withSuccessHandler(resolve).withFailureHandler(reject).invoices(action,record));
             const rows = JSON.parse(localStorage.getItem(historyKey) || '[]');
@@ -1324,8 +1326,8 @@ body .container{margin:0;padding:18px 14px 100px}
             byId('searchBills').hidden=byId('paymentFilter').hidden=dash;
             byId('cloudLink').hidden=cloud;
             byId('driveAccess').href=byId('cloudLink').href;
-            byId('driveAccess').hidden=cloud;
-            byId('storageInfo').textContent=cloud?'Google Drive · Save or update a bill, then refresh on your other device.':'Saved in this browser. Use the private Drive app for shared bill history.';
+            byId('driveAccess').hidden=cloud||!byId('connectGoogle').hidden;
+            byId('storageInfo').textContent=(cloud||window.mffDrive)?'Google Drive · Refresh on other devices after saving. For deletion, use the private Drive app.':'Local mode. Sign in with Google above for shared bill history. Local bills stay separate.';
             showRecords();
             window.scrollTo(0,0);
         }
@@ -1409,7 +1411,8 @@ body .container{margin:0;padding:18px 14px 100px}
                     if(!confirm('Delete '+f.billNo+' from history?'))return;
                     if(await syncRecords('delete',r)&&active.id===r.id)clearInvoice();
                 };
-                ops.append(open,print,del);
+                ops.append(open,print);
+                if(!window.mffDrive)ops.append(del);
                 row.append(bill,customer,node('b',rupees(r.total)),node('span',rupees(due),'balance'),node('em',status,status),ops);
                 list.append(row);
             }
@@ -1468,5 +1471,8 @@ body .container{margin:0;padding:18px 14px 100px}
         document.getElementById('bill-date').addEventListener('change', updateBillDisplayInfo);
 
     </script>
+<script src="drive-ledger.js"></script>
+<script src="drive-login.js"></script>
+<script>if (window.configureGoogle) configureGoogle();</script>
 </body>
 </html>
