@@ -514,39 +514,141 @@
 </head>
 <body>
     <div class="container">
-        <!-- ======================== -->
-        <!-- INPUT FORM (NO PRINT)   -->
-        <!-- ======================== -->
-        <div class="no-print">
-            <div class="company-header">
-                      <h1 class="company-name">MUMBAI FANCY FURNITURE INTERIOR</h1>
-                      <div class="company-address">
-                          Room no 10, Sitaram Kunj Chawl No 2, Laxminarayan Temple Road,<br>
-                          Near Sagar Society, Sakinaka Kurla (W), Mumbai - 400 072
-                      </div>
-                      <div class="company-contact">
-                          Contact: +91 99567 67572 | +91 99671 67656 | Irshadanshari6301@gmail.com
-                      </div>
-            </div>
-            <style>
-#ledger {background:#eef5fb;padding:14px;border-radius:10px;margin:12px 0;color:#163654}
-#ledger button {background:#16588b;margin:4px;padding:9px 13px;width:auto}
-#ledger .danger {background:#963938}
-#records {max-height:320px;overflow:auto}
-#records article {border-top:1px solid #bdd1e2;padding:8px;overflow-wrap:anywhere}
-#records span {display:block}
-#sync {display:block;margin:8px 0;font-weight:bold}
+        <style>
+@media screen{
+:root{--wine:#6a1834;--gold:#f4c46a;--line:#e9ddd6;--ink:#361e28}
+body{background:#faf6f1;color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif;padding:0;margin:0}
+body .container{margin:0 0 0 200px;max-width:none;width:auto;background:none;padding:28px clamp(16px,3vw,54px);box-shadow:none;border:none}
+#rail{box-sizing:border-box;position:fixed;inset:0 auto 0 0;width:200px;padding:30px 14px;background:linear-gradient(155deg,#701c39,#360d20);color:white;z-index:5}
+#brand{font:bold 23px Georgia;text-align:center;margin:0 0 42px}
+#brand svg{display:block;margin:0 auto 12px;color:var(--gold)}
+body button,#rail button{margin:0;border:none;border-radius:11px;padding:11px 16px;cursor:pointer;font:600 14px "Segoe UI",sans-serif;background:var(--wine);color:white;width:auto;box-shadow:none}
+#rail button{display:flex;align-items:center;width:100%;gap:12px;margin-bottom:8px;background:transparent;text-align:left;padding:14px}
+#rail button:hover{background:#ffffff1a}
+#rail button.on,body .gold,#saveInvoice,#add-update-button{background:var(--gold);color:#391726}
+button:hover{filter:brightness(.95)}
+#rail svg{stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#top,.tools,.line,#actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#top{margin-bottom:22px}
+#top h1,#invoiceTitle,.card h3{font:600 26px Georgia;color:var(--wine);margin:0;border:0;text-align:left;padding:0}
+#invoiceTitle,.card h3{font-size:20px;margin-bottom:16px}
+#sync{font-size:13px;color:#565047;overflow-wrap:anywhere}
+.tools{justify-content:flex-start;margin:0 0 20px}
+.tools input,.tools select,#searchBills{border:1px solid #dfd1c9;padding:11px;background:white;color:var(--ink);border-radius:10px;font:inherit;min-width:0;width:auto;margin:0}
+#searchBills{flex:1;min-width:200px}
+.tools .gold{margin-left:auto}
+.card,.form-section,#bill-details,#actions{background:white;border:1px solid var(--line);padding:20px;border-radius:16px;box-shadow:0 4px 14px #48132a05;min-width:0}
+#metrics,.graphs,#work{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+#metrics strong{display:block;font-size:clamp(18px,1.8vw,30px);letter-spacing:-.6px;margin-top:6px;overflow-wrap:anywhere}
+#metrics .card:first-child{color:white;background:var(--wine)}
+.graphs{grid-template-columns:1.7fr 1fr}
+#trend{display:flex;align-items:end;justify-content:space-around;height:175px;background:repeating-linear-gradient(0deg,#efe7e1 0 1px,transparent 1px 40px)}
+#trend div{text-align:center;flex:1;font-size:12px}
+#trend i{display:block;margin:6px auto;width:48%;background:#a85b70;border-radius:6px 6px 0 0}
+#trend div:last-child i{background:var(--wine)}
+#ring{display:grid;place-items:center;width:124px;aspect-ratio:1;border-radius:50%;margin:12px auto}
+#ring b{background:white;border-radius:50%;width:94px;line-height:94px;text-align:center;font-size:22px}
+#legend{text-align:center;font-size:13px}
+.row{display:grid;align-items:center;grid-template-columns:1.2fr 1.5fr 1fr 1fr .9fr 1.65fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.row small{display:block;color:#77666a}
+.row.head{color:#78656a;font-weight:600;padding:8px 0}
+.row em{font:600 12px "Segoe UI";background:#ffe5e3;color:#982d38;border-radius:18px;padding:5px 10px;justify-self:start}
+.row .Paid{background:#def4e9;color:#126747}
+.row .Partial{background:#fff0cc;color:#884b05}
+.row button,.soft,#print-button{background:#f6ecec;color:var(--wine);padding:9px;margin:2px}
+.row .danger{color:#a01b31;background:transparent}
+#work{grid-template-columns:minmax(335px, .85fr) minmax(0,1.25fr);align-items:start}
+#editor{min-width:0}
+#editor>.company-header,#historyPanel summary{display:none}
+#bill-details{position:sticky;top:12px;overflow-wrap:anywhere;overflow:auto;max-height:calc(100vh - 28px);margin:0}
+#bill-details:before{content:"LIVE PREVIEW";font-size:11px;color:#92724a;letter-spacing:2px}
+#bill-details .company-name,#bill-details h3,.form-section h3{color:var(--wine)}
+#bill-table th{background:var(--wine);color:white}
+#bill-table :is(th,td){padding:7px 4px;font-size:12px}
+#bill-table .action-column button{padding:5px;margin:2px;font-size:12px}
+#actions{position:sticky;bottom:6px;padding:10px;z-index:2}
+#actions strong{margin-right:auto}
+.form-section{margin:0 0 14px}
+.form-section input:not([type=checkbox]),.form-section textarea{border-radius:9px;border:1px solid #dfd1c9;font-size:16px;max-width:100%}
+#bill-form>.form-section:nth-child(-n+2){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bill-form .form-group{min-width:0;margin-bottom:8px}
+.form-section>:is(h3,.item-form-buttons),.form-section:first-child>.form-group:nth-child(n+4),.form-section:nth-child(2)>.form-group:is(:nth-child(2),:nth-child(3),:nth-child(6)){grid-column:1/-1}
+#bill-form .item-form-buttons{display:flex;gap:6px;flex-wrap:wrap}
+#work[hidden],body [hidden]{display:none!important}
+@media(max-width:1170px){
+#work{grid-template-columns:1fr}
+#bill-details{position:static;max-height:none}
+.row{grid-template-columns:1fr 1fr 1fr}
+.row.head{display:none}
+.row .balance:before{content:"Due ";color:#846974}
+#metrics{grid-template-columns:1fr 1fr}
+}
+@media(max-width:850px){
+body .container{margin:0;padding:18px 14px 100px}
+#rail{inset:auto 0 0;width:100%;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#rail button{margin:0;justify-content:center;flex-direction:column;padding:7px 1px;gap:3px;font-size:12px}
+#brand{display:none}
+#actions{bottom:calc(76px + env(safe-area-inset-bottom))}
+.graphs{grid-template-columns:1fr}
+.card,.form-section,#bill-details{padding:13px}
+#metrics,.graphs{gap:10px}
+.tools input,#searchBills{width:100%;flex-basis:100%}
+.row{grid-template-columns:1fr 1fr}
+.row>:nth-child(even){text-align:right}
+.row button{padding:7px;font-size:13px}
+.row .ops{grid-column:1/-1;display:flex;justify-content:end}
+#top h1{font-size:25px}
+#sync{font-size:12px}
+#bill-table{width:100%;table-layout:auto}
+#bill-table thead{display:none}
+#bill-table tbody{display:block}
+#bill-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid var(--line);margin:8px 0;padding:8px;border-radius:10px}
+#bill-table tbody td{border:0;text-align:left!important;min-width:0;overflow-wrap:anywhere}
+#bill-table tbody tr[data-index] td:nth-child(1){display:none}
+#bill-table tbody td:nth-child(2),#bill-table .action-column,#bill-table td[colspan]{grid-column:1/-1;font-weight:bold}
+#bill-table tbody td:nth-child(3):before{content:"Length: "}
+#bill-table tbody td:nth-child(4):before{content:"Width: "}
+#bill-table tbody td:nth-child(5):before{content:"Area / qty: "}
+#bill-table tbody td:nth-child(6):before{content:"Rate: ₹"}
+#bill-table tbody td:nth-child(7):before{content:"Amount: ₹"}
+#bill-table .action-column button{padding:9px 15px}
+#rail button{font-size:11px}
+.form-group>label{flex:0 0 auto;min-width:0}.form-group label.switch{flex:0 0 42px}.form-group:not(.toggle-group){flex-wrap:nowrap;flex-direction:column;align-items:stretch}.form-group:not(.toggle-group)>input{min-width:0}
+#trend div{min-width:0;font-size:10px}
+
+#bill-table :is(th,td){display:table-cell}
+#actions{gap:4px}
+#actions button{padding:10px}
+}
+}
 </style>
-<section id="ledger" class="no-print">
-<button onclick="saveInvoice()" id="saveInvoice">Save Bill</button>
-<button onclick="newInvoice()">New Bill</button>
-<button onclick="refreshHistory()">Bill History / Refresh</button>
-<button id="exportLocal" hidden onclick="exportLocalBills()">Export Local Bills</button>
-<output id="sync" role="status"></output>
-<details id="historyPanel"><summary>Saved bills</summary>
-<input type="search" id="searchBills" placeholder="Search name, phone or bill number" oninput="showRecords()">
-<div id="records"></div></details>
+<nav id="rail" class="no-print">
+<div id="brand"><svg width="52" height="44" viewBox="0 0 32 28"><path d="M5 12V7Q5 2 10 2H22Q27 2 27 7V12M7 16H25V13a3 3 0 0 1 6 0v7q0 3-3 3H4q-3 0-3-3v-7a3 3 0 0 1 6 0ZM5 23v4m22-4v4"/></svg>MFF Billing</div>
+</nav>
+<header class="no-print" id="top"><h1 id="pageTitle">Dashboard</h1><output id="sync" role="status"></output><a id="driveAccess" hidden target="_blank" rel="noopener" style="color:#6a1834;font-weight:600;text-decoration:underline">Open Google Drive billing ↗</a></header>
+<div class="tools no-print" id="filters">
+<input id="searchBills" type="search" placeholder="Search name, phone or bill no." oninput="showRecords()" aria-label="Search bills">
+<input type="month" id="period" aria-label="Month" onchange="showRecords()">
+<button class="soft" onclick="byId('period').value='';showRecords()">All dates</button>
+<select id="paymentFilter" onchange="showRecords()" aria-label="Payment status"><option value="">All payments</option><option>Paid</option><option>Partial</option><option>Pending</option></select>
+<button onclick="refreshHistory()">Refresh</button>
+<button class="gold" onclick="newInvoice()">+ New bill</button>
+</div>
+<section id="home" class="no-print">
+<div id="metrics"></div>
+<div class="graphs"><div class="card"><h3>Sales · Last six months</h3><div id="trend"></div></div>
+<div class="card"><h3>Payment status</h3><div id="ring"><b id="percent"></b></div><div id="legend"></div></div></div>
 </section>
+<section id="historyPanel" class="card no-print">
+<div class="line"><h3 id="listTitle">Recent bills</h3><button class="soft" id="seeAll" onclick="navigateTo('Bills')">View all →</button></div>
+<div id="records"></div>
+<div class="line" id="pager"><button class="soft" onclick="drawRows(page-1)">← Previous</button><span id="count"></span><button class="soft" onclick="drawRows(page+1)">Next →</button></div>
+</section>
+<section id="settings" class="card no-print" hidden><h3>Billing & storage</h3><p id="storageInfo"></p><br>
+<button onclick="navigateTo('Invoice');showBankDetailsEditor();byId('bank-edit-form').scrollIntoView()">Edit bank details</button>
+<button id="exportLocal" hidden onclick="exportLocalBills()">Export Local Bills</button>
+<a href="https://script.google.com/macros/s/AKfycby_c26AA23nxznKDNKmoFbSwnfqsEMMnp2FrYrfElUgCPLPgv0k8yTt3FSQrDJDYMMi/exec" target="_blank" rel="noopener" id="cloudLink">Open private Drive app ↗</a></section>
+<div id="work" hidden><div id="editor" class="no-print">
 <h2 id="invoiceTitle">Generate New Bill</h2>
 
             <form id="bill-form" onsubmit="return false;">
@@ -678,6 +780,7 @@
                      </div>
                  </div>
             </form>
+<div id="actions"><strong id="liveTotal"></strong><button class="soft" onclick="byId('bill-details').scrollIntoView()">Preview</button><button id="print-button" onclick="preparePrint()">Print</button><button id="saveInvoice" onclick="saveInvoice()">Save Bill</button></div>
         </div>
 
         <!-- ======================== -->
@@ -694,7 +797,7 @@
                           Contact: +91 99567 67572 | +91 99671 67656 | Irshadanshari6301@gmail.com
                       </div>
             </div>
-            
+
             <!-- Bill Info (Customer & Meta) -->
             <div class="bill-info">
                 <div id="customer-info-display"></div>
@@ -737,7 +840,7 @@
             </div>
         </div>
 
-        <button id="print-button" class="no-print" onclick="preparePrint()">Print Bill</button>
+        </div>
     </div>
 
     <!-- ======================== -->
@@ -761,7 +864,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             loadBillState();
             if (!document.getElementById('bill-date').value) {
-                document.getElementById('bill-date').valueAsDate = new Date();
+                const now=new Date(); document.getElementById('bill-date').valueAsDate = new Date(now-now.getTimezoneOffset()*60000);
             }
             updateBillDisplayInfo();
             renderTable();
@@ -882,7 +985,6 @@
             }
             if (confirm("Are you sure you want to remove ALL items from this bill? This cannot be undone.")) {
                 billItems = [];
-                editIndex = -1;
                 renderTable();
                 updateTotals();
                 resetItemFormFields();
@@ -940,6 +1042,7 @@
             const sgstAmount = gstEnabled ? totalAmount * sgstRate / 100 : 0;
             const cgstAmount = gstEnabled ? totalAmount * cgstRate / 100 : 0;
             grandTotal = totalAmount + sgstAmount + cgstAmount;
+            byId('liveTotal').textContent=rupees(grandTotal);
             document.getElementById('total-amount').textContent = `₹ ${totalAmount.toFixed(2)}`;
             document.getElementById('sgst-amount').textContent = `₹ ${sgstAmount.toFixed(2)}`;
             document.getElementById('cgst-amount').textContent = `₹ ${cgstAmount.toFixed(2)}`;
@@ -1181,39 +1284,140 @@
             }
         }
         function refreshHistory() {
-            byId('historyPanel').open=true;
+
             return syncRecords('list',null);
         }
-        function showRecords() {
-            const list=byId('records'), query=byId('searchBills').value.trim().toLowerCase();
+        let screenName='Dashboard', page=0, filtered=[];
+        const rupees=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+        const node=(tag,text,cls='')=>{
+            const el=document.createElement(tag);
+            el.className=cls;
+            el.textContent=text;
+            return el;
+        };
+        const icons={
+            Dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+            Bills:'M5 3h14v18l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6',
+            Invoice:'M12 4v16M4 12h16M3 3h18v18H3z',
+            Customers:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-5 8-5t8 5v2',
+            Reports:'M3 3v18h18M8 16v-5m5 5V6m5 10V9',
+            Settings:'M3 6h7m4 0h7M3 18h11m4 0h3M3 12h2m4 0h12M10 4h4v4h-4zM5 10h4v4H5zM14 16h4v4h-4z'
+        };
+        for(const [key,path] of Object.entries(icons)){
+            const tab=node('button','');
+            tab.dataset.key=key;
+            tab.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24"><path d="'+path+'"/></svg>';
+            tab.append(key);
+            tab.onclick=()=>navigateTo(key);
+            byId('rail').append(tab);
+        }
+        function navigateTo(key){
+            screenName=key;
+            const dash=key==='Dashboard'||key==='Reports', edit=key==='Invoice', settings=key==='Settings';
+            byId('pageTitle').textContent=key==='Bills'?'Bill history':key;
+            for(const tab of byId('rail').querySelectorAll('button')) tab.classList.toggle('on',tab.dataset.key===key);
+            byId('home').hidden=!dash;
+            byId('work').hidden=!edit;
+            byId('settings').hidden=!settings;
+            byId('filters').hidden=byId('historyPanel').hidden=edit||settings;
+            byId('seeAll').hidden=key!=='Dashboard';
+            byId('searchBills').hidden=byId('paymentFilter').hidden=dash;
+            byId('cloudLink').hidden=cloud;
+            byId('driveAccess').href=byId('cloudLink').href;
+            byId('driveAccess').hidden=cloud;
+            byId('storageInfo').textContent=cloud?'Google Drive · Save or update a bill, then refresh on your other device.':'Saved in this browser. Use the private Drive app for shared bill history.';
+            showRecords();
+            window.scrollTo(0,0);
+        }
+        function payment(r){
+            const paid=Number(r.fields.paidAmount)||0;
+            const due=Math.max(0,Math.round((r.total-paid)*100)/100);
+            return {due,status:due===0?'Paid':paid>0?'Partial':'Pending'};
+        }
+        function showRecords(){
+            const month=byId('period').value;
+            const dates=records.filter(r=>!month||r.fields.billDate?.startsWith(month));
+            const dashboard=['Dashboard','Reports'].includes(screenName);
+            if(dashboard){
+                const sum=dates.reduce((s,r)=>s+r.total,0);
+                const due=dates.reduce((s,r)=>s+payment(r).due,0);
+                const ratio=sum?Math.round(100*(sum-due)/sum):0;
+                byId('metrics').replaceChildren();
+                for(const [name,value] of [['Total sales',rupees(sum)],['Received',rupees(sum-due)],['Pending',rupees(due)],['Bills',dates.length]]){
+                    const tile=node('div',name,'card');
+                    tile.append(node('strong',value));
+                    byId('metrics').append(tile);
+                }
+                byId('ring').style.background=sum?'conic-gradient(#6a1834 '+ratio+'%,#f4c46a 0)':'#eee7e4';
+                byId('percent').textContent=sum?ratio+'%':'—';
+                byId('legend').textContent=sum?ratio+'% received · '+(100-ratio)+'% pending':'No sales';
+                const end=month?new Date(month+'-01T12:00:00'):new Date();
+                const series=Array.from({length:6},(_,i)=>{
+                    const d=new Date(end.getFullYear(),end.getMonth()+i-5,1);
+                    const prefix=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+                    return [d.toLocaleString('en-IN',{month:'short'}),records.reduce((s,r)=>s+(r.fields.billDate?.startsWith(prefix)?r.total:0),0)];
+                });
+                const max=Math.max(1,...series.map(pair=>pair[1]));
+                byId('trend').replaceChildren();
+                for(const [label,value] of series){
+                    const bar=node('div',value?'₹'+value.toLocaleString('en-IN',{notation:'compact',maximumFractionDigits:1}):'—');
+                    bar.title=label+' '+rupees(value);
+                    const col=node('i','');
+                    col.style.height=(value?Math.max(3,115*value/max):1)+'px';
+                    bar.append(col,label);
+                    byId('trend').append(bar);
+                }
+            }
+            const query=byId('searchBills').value.trim().toLowerCase(),status=byId('paymentFilter').value;
+            filtered=dates.filter(r=>dashboard||((!status||status===payment(r).status)&&[r.fields.billNo,r.fields.customerName,r.fields.customerPhone].join(' ').toLowerCase().includes(query)));
+            filtered.sort((a,b)=>screenName==='Customers'?(a.fields.customerName||'').localeCompare(b.fields.customerName||''):b.updated-a.updated);
+            byId('listTitle').textContent=screenName==='Dashboard'?'Recent bills':screenName==='Customers'?'Bills by customer':'Bills · '+filtered.length;
+            drawRows(0);
+        }
+        function drawRows(index){
+            const list=byId('records'), size=screenName==='Dashboard'?4:10;
+            page=Math.max(0,Math.min(index,Math.ceil(filtered.length/size)-1));
+            const start=page*size;
+            byId('pager').hidden=screenName==='Dashboard'||filtered.length<=size;
+            byId('count').textContent=(start+1)+'–'+Math.min(start+size,filtered.length)+' of '+filtered.length;
             list.replaceChildren();
-            for (const r of [...records].sort((a,b)=>b.updated-a.updated)) {
-                const f=r.fields;
-                if (![f.billNo,f.customerName,f.customerPhone].join(' ').toLowerCase().includes(query)) continue;
-                const row=document.createElement('article'), label=document.createElement('span');
-                label.textContent=[f.billNo,f.customerName,f.billDate,'₹ '+r.total.toFixed(2)].join(' • ');
-                row.append(label);
-                const open=document.createElement('button'), del=document.createElement('button');
-                open.textContent='Open / Edit';
+            if(!filtered.length){list.textContent='No matching bills';return;}
+            const head=node('div','','row head');
+            for(const text of ['Bill / date','Customer','Total','Balance','Status','Actions'])head.append(node('span',text));
+            list.append(head);
+            for(const r of filtered.slice(start,start+size)){
+                const f=r.fields, {due,status}=payment(r);
+                const row=node('article','','row'),bill=node('b',f.billNo),customer=node('span',f.customerName||'Walk-in');
+                bill.append(node('small',f.billDate));
+                customer.append(node('small',f.customerPhone||''));
+                const ops=node('div','','ops');
+                const open=node('button','Edit'), print=node('button','Print'), del=node('button','Delete','danger');
                 open.onclick=async()=>{
                     if (!confirm('Replace the current draft with this saved bill?')) return;
-                    if (await syncRecords('list',null)) {
+                    if (await syncRecords('list',null)){
                         const latest=records.find(item=>item.id===r.id);
-                        if (latest) displayInvoice(latest);
+                        if(latest)displayInvoice(latest);
                         else alert('Bill was deleted.');
                     }
                 };
-                del.textContent='Delete';
-                del.className='danger';
-                del.onclick=async()=>{
-                    if (!confirm('Delete '+f.billNo+' from history?')) return;
-                    if (await syncRecords('delete',r) && active.id===r.id) clearInvoice();
+                print.onclick=()=>{
+                    const old=snapshotInvoice();
+                    const paint=s=>{restoreInvoice(structuredClone(s));renderTable();updateTotals();updateBillDisplayInfo();renderBankDetails();byId('bank-details').classList.toggle('bank-details-hidden',!s.fields.bankDetailsEnabled);};
+                    const hidden=byId('work').hidden;try{paint(r);byId('work').hidden=false;window.print();}finally{paint(old);byId('work').hidden=hidden;}
                 };
-                row.append(open,del);
+                del.onclick=async()=>{
+                    if(!confirm('Delete '+f.billNo+' from history?'))return;
+                    if(await syncRecords('delete',r)&&active.id===r.id)clearInvoice();
+                };
+                ops.append(open,print,del);
+                row.append(bill,customer,node('b',rupees(r.total)),node('span',rupees(due),'balance'),node('em',status,status),ops);
                 list.append(row);
             }
-            if (!list.childElementCount) list.textContent='No matching bills';
         }
+        window.addEventListener('DOMContentLoaded',()=>{
+            navigateTo('Dashboard');
+            refreshHistory();
+        });
         function displayInvoice(record) {
             resetItemFormFields();
             hideBankDetailsEditor();
@@ -1223,7 +1427,7 @@
             updateBillDisplayInfo();
             renderBankDetails();
             updateBankDetailsVisibility();
-            byId('historyPanel').open=false;
+            navigateTo('Invoice');
             statusMessage(active.version ? 'Opened '+record.fields.billNo : 'New draft');
         }
         function clearInvoice() {
